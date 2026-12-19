@@ -4,6 +4,9 @@ import Playgrounds
 struct ContentView: View {
     @State private var sound = GateSound()
     @State private var parameters = GateSound.Parameters()
+    #if os(iOS)
+    @State private var reader = CardReader()
+    #endif
 
     var body: some View {
         VStack(spacing: 40) {
@@ -16,6 +19,16 @@ struct ContentView: View {
             }
             .buttonStyle(.borderedProminent)
             .buttonBorderShape(.circle)
+
+            #if os(iOS)
+            Button("Suica を読み取る", systemImage: "wave.3.right") {
+                reader.begin { [parameters] in
+                    sound.play(parameters)
+                }
+            }
+            .buttonStyle(.bordered)
+            .disabled(!CardReader.isAvailable)
+            #endif
 
             // 本物の音に近づけるための調整用
             VStack(alignment: .leading, spacing: 16) {
