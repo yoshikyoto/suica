@@ -15,8 +15,10 @@ struct YamanoteView: View {
             }
             .buttonStyle(.plain)
 
-            melodyButton("1", file: "JRE-IKST-010-01")
-            melodyButton("2", file: "JRE-IKST-010-02")
+            HStack(spacing: 32) {
+                melodyButton("1", file: "JRE-IKST-010-01")
+                melodyButton("2", file: "JRE-IKST-010-02")
+            }
 
             Button {
                 player.stop()
@@ -35,12 +37,16 @@ struct YamanoteView: View {
         Button {
             player.play(file)
         } label: {
-            Label(title, systemImage: "music.note")
-                .font(.title.bold())
-                .frame(maxWidth: .infinity, minHeight: 100)
+            // 丸いボタンの中では Label がアイコンだけになるので、音符と数字を自分で並べる
+            HStack(spacing: 4) {
+                Image(systemName: "music.note")
+                Text(title)
+            }
+            .font(.title.bold())
+            .frame(width: 120, height: 120)
         }
         .buttonStyle(.borderedProminent)
-        .buttonBorderShape(.roundedRectangle(radius: 24))
+        .buttonBorderShape(.circle)
     }
 }
 
