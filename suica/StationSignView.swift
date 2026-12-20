@@ -10,7 +10,7 @@ struct StationSignView: View {
                 .overlay(alignment: .leading) {
                     StationNumberBadge(code: "EBS", number: "21", size: 46)
                 }
-                .overlay(alignment: .bottomTrailing) {
+                .overlay(alignment: .topTrailing) {
                     MelodyMark()
                 }
                 .padding(.horizontal, 14)
