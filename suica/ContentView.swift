@@ -4,11 +4,11 @@ import Playgrounds
 struct ContentView: View {
     var body: some View {
         TabView {
-            Tab("Suica", systemImage: "wave.3.right") {
-                SuicaView()
-            }
             Tab("山手線", systemImage: "tram.fill") {
                 YamanoteView()
+            }
+            Tab("Suica", systemImage: "wave.3.right") {
+                SuicaView()
             }
             Tab("QUICPay", systemImage: "creditcard.fill") {
                 PaymentView(title: "QUICPay", sound: "quicpay", color: .quicPay)
