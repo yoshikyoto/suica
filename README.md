@@ -15,4 +15,4 @@ Personal development teams, including "...", do not support the NFC Tag Reading 
 - [Apple Developer Program](https://developer.apple.com/programs/) に登録し、Xcode の Signing & Capabilities で Team を有料のチームに切り替える
 - `suica.xcodeproj/project.xcproj` の target の `build-settings` に次の行を足す
   - `"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": "suica.entitlements",`
-- `suica/ContentView.swift` で、`CardReader` と「Suica を読み取る」ボタンのコメントアウトを外す
+- `suica/SuicaView.swift` で、`CardReader` と「Suica を読み取る」ボタンのコメントアウトを外す
