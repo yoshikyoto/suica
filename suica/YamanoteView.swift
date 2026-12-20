@@ -47,9 +47,13 @@ struct YamanoteView: View {
 /// 同梱した mp3 を鳴らす
 final class MelodyPlayer {
     private var player: AVAudioPlayer?
+    private var playingName: String?
 
-    /// 鳴っている曲は止めてから、指定した曲を頭から鳴らす
+    /// 鳴っている曲は止めてから、指定した曲を頭から鳴らす。同じ曲が鳴っている間は何もしない
     func play(_ name: String) {
+        if name == playingName, player?.isPlaying == true {
+            return
+        }
         guard let url = Bundle.main.url(forResource: name, withExtension: "mp3") else {
             print("\(name).mp3 が見つかりません")
             return
@@ -63,6 +67,7 @@ final class MelodyPlayer {
             player?.stop()
             player = try AVAudioPlayer(contentsOf: url)
             player?.play()
+            playingName = name
         } catch {
             print("音を鳴らせませんでした: \(error)")
         }
