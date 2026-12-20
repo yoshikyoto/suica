@@ -14,7 +14,7 @@ struct YamanoteView: View {
             Button {
                 player.stop()
             } label: {
-                Label("止める", systemImage: "stop.fill")
+                Label("とめる", systemImage: "stop.fill")
                     .font(.title.bold())
                     .frame(maxWidth: .infinity, minHeight: 100)
             }
