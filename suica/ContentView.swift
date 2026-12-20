@@ -10,8 +10,16 @@ struct ContentView: View {
             Tab("Suica", systemImage: "wave.3.right") {
                 SuicaView()
             }
-            Tab("QUICPay", systemImage: "creditcard.fill") {
-                PaymentView(title: "くいっく\nぺい", sound: "quicpay", color: .quicPay)
+            Tab("クレカ", systemImage: "creditcard.fill") {
+                ScrollView {
+                    VStack {
+                        PaymentView(title: "くいっく\nぺい", sound: "quicpay", color: .quicPay)
+                        PaymentView(title: "たんとん\niD", sound: "id", color: .yellow, fileExtension: "m4a")
+                            .foregroundStyle(.black)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .defaultScrollAnchor(.center)
             }
             Tab("PayPay", systemImage: "qrcode") {
                 PaymentView(title: "ぺいぺい", sound: "paypay", color: .payPay)

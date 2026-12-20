@@ -3,16 +3,17 @@ import SwiftUI
 /// QR コード決済やタッチ決済で支払ったときの音を鳴らす画面
 struct PaymentView: View {
     let title: String
-    /// 鳴らす音のファイル名（拡張子 mp3 を除く）
+    /// 鳴らす音のファイル名（拡張子を除く）
     let sound: String
     /// ボタンの色。各サービスのブランドカラーにする
     let color: Color
+    var fileExtension = "mp3"
 
     @State private var player = MelodyPlayer()
 
     var body: some View {
         Button {
-            player.play(sound)
+            player.play(sound, fileExtension: fileExtension)
         } label: {
             Text(title)
                 .font(.largeTitle.bold())
