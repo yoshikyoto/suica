@@ -23,12 +23,15 @@ struct YamanoteView: View {
             Button {
                 player.stop()
             } label: {
-                Label("とめる", systemImage: "stop.fill")
-                    .font(.title.bold())
-                    .frame(maxWidth: .infinity, minHeight: 100)
+                VStack(spacing: 4) {
+                    Image(systemName: "stop.fill")
+                    Text("とめる")
+                }
+                .font(.title.bold())
+                .frame(width: 120, height: 120)
             }
             .buttonStyle(.bordered)
-            .buttonBorderShape(.roundedRectangle(radius: 24))
+            .buttonBorderShape(.circle)
         }
         .padding(.horizontal, 32)
     }
