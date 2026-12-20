@@ -7,12 +7,15 @@ struct StationSignView: View {
             Text("えびす")
                 .font(.system(size: 46, weight: .heavy))
                 .frame(maxWidth: .infinity, minHeight: 64)
-            .overlay(alignment: .leading) {
-                StationNumberBadge(code: "EBS", number: "21", size: 46)
-            }
-            .padding(.horizontal, 14)
-            .padding(.top, 10)
-            .padding(.bottom, 8)
+                .overlay(alignment: .leading) {
+                    StationNumberBadge(code: "EBS", number: "21", size: 46)
+                }
+                .overlay(alignment: .bottomTrailing) {
+                    MelodyMark()
+                }
+                .padding(.horizontal, 14)
+                .padding(.top, 10)
+                .padding(.bottom, 8)
 
             Rectangle()
                 .fill(Color.yamanote)
@@ -52,6 +55,16 @@ struct StationSignView: View {
                 badge
             }
         }
+    }
+}
+
+/// 音符を四角で囲った印。看板を押すと発車メロディーが鳴ることを示す
+private struct MelodyMark: View {
+    var body: some View {
+        Image(systemName: "music.note")
+            .font(.system(size: 13, weight: .bold))
+            .frame(width: 22, height: 22)
+            .overlay(Rectangle().stroke(.black, lineWidth: 1.5))
     }
 }
 
