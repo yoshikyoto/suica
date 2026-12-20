@@ -19,9 +19,9 @@ struct StationSignView: View {
                 .frame(height: 16)
 
             HStack(alignment: .center) {
-                neighbor("渋谷", roman: "Shibuya", number: "20", alignment: .leading)
+                neighbor("しぶや", number: "20", alignment: .leading)
                 Spacer()
-                neighbor("目黒", roman: "Meguro", number: "22", alignment: .trailing)
+                neighbor("めぐろ", number: "22", alignment: .trailing)
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
@@ -38,14 +38,10 @@ struct StationSignView: View {
 
     /// 隣の駅。左右で番号と駅名の並びを入れ替える
     private func neighbor(
-        _ name: String, roman: String, number: String, alignment: HorizontalAlignment
+        _ name: String, number: String, alignment: HorizontalAlignment
     ) -> some View {
-        let label = VStack(alignment: alignment, spacing: 0) {
-            Text(name)
-                .font(.system(size: 17, weight: .bold))
-            Text(roman)
-                .font(.system(size: 11, weight: .semibold))
-        }
+        let label = Text(name)
+            .font(.system(size: 18, weight: .bold))
         let badge = StationNumberBadge(code: nil, number: number, size: 26)
         return HStack(spacing: 6) {
             if alignment == .leading {
