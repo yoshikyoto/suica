@@ -14,7 +14,7 @@ struct StationSignView: View {
             .padding(.top, 10)
             .padding(.bottom, 8)
 
-            ArrowBand()
+            Rectangle()
                 .fill(Color.yamanote)
                 .frame(height: 16)
 
@@ -41,8 +41,8 @@ struct StationSignView: View {
         _ name: String, number: String, alignment: HorizontalAlignment
     ) -> some View {
         let label = Text(name)
-            .font(.system(size: 18, weight: .bold))
-        let badge = StationNumberBadge(code: nil, number: number, size: 26)
+            .font(.system(size: 26, weight: .bold))
+        let badge = StationNumberBadge(code: nil, number: number, size: 32)
         return HStack(spacing: 6) {
             if alignment == .leading {
                 badge
@@ -87,22 +87,6 @@ private struct StationNumberBadge: View {
         .padding(code == nil ? 0 : 2)
         .background(code == nil ? Color.clear : Color.black)
         .clipShape(RoundedRectangle(cornerRadius: size * 0.16))
-    }
-}
-
-/// 両端が矢印の形をした帯
-private struct ArrowBand: Shape {
-    func path(in rect: CGRect) -> Path {
-        let tip = rect.height / 2
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.midY))
-        path.addLine(to: CGPoint(x: rect.minX + tip, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX - tip, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
-        path.addLine(to: CGPoint(x: rect.maxX - tip, y: rect.maxY))
-        path.addLine(to: CGPoint(x: rect.minX + tip, y: rect.maxY))
-        path.closeSubpath()
-        return path
     }
 }
 
