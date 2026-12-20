@@ -11,7 +11,10 @@ struct ContentView: View {
                 YamanoteView()
             }
             Tab("QUICPay", systemImage: "creditcard.fill") {
-                QUICPayView()
+                PaymentView(title: "QUICPay", sound: "quicpay", color: .quicPay)
+            }
+            Tab("PayPay", systemImage: "qrcode") {
+                PaymentView(title: "PayPay", sound: "paypay", color: .payPay)
             }
         }
     }

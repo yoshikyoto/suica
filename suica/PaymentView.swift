@@ -1,0 +1,37 @@
+import SwiftUI
+
+/// QR コード決済やタッチ決済で支払ったときの音を鳴らす画面
+struct PaymentView: View {
+    let title: String
+    /// 鳴らす音のファイル名（拡張子 mp3 を除く）
+    let sound: String
+    /// ボタンの色。各サービスのブランドカラーにする
+    let color: Color
+
+    @State private var player = MelodyPlayer()
+
+    var body: some View {
+        Button {
+            player.play(sound)
+        } label: {
+            Text(title)
+                .font(.largeTitle.bold())
+                .frame(width: 180, height: 180)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.circle)
+        .tint(color)
+        .padding()
+    }
+}
+
+extension Color {
+    /// QUICPay の動画に映るカードの紺色
+    static let quicPay = Color(red: 0x0A / 255, green: 0x29 / 255, blue: 0x7D / 255)
+    /// PayPay の赤
+    static let payPay = Color(red: 0xFF / 255, green: 0x00 / 255, blue: 0x33 / 255)
+}
+
+#Preview {
+    PaymentView(title: "QUICPay", sound: "quicpay", color: .quicPay)
+}
