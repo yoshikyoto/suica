@@ -20,20 +20,29 @@ struct YamanoteView: View {
                 melodyButton("2", file: "JRE-IKST-010-02")
             }
 
-            Button {
-                player.stop()
-            } label: {
-                VStack(spacing: 4) {
-                    Image(systemName: "stop.fill")
-                    Text("とめる")
+            HStack(spacing: 32) {
+                controlButton("ドア", icon: "door.left.hand.open") {
+                    player.play("door", fileExtension: "m4a")
                 }
-                .font(.title.bold())
-                .frame(width: 120, height: 120)
+                controlButton("とめる", icon: "stop.fill") {
+                    player.stop()
+                }
             }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.circle)
         }
         .padding(.horizontal, 32)
+    }
+
+    private func controlButton(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 4) {
+                Image(systemName: icon)
+                Text(title)
+            }
+            .font(.title.bold())
+            .frame(width: 120, height: 120)
+        }
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.circle)
     }
 
     private func melodyButton(_ title: String, file: String) -> some View {
@@ -53,18 +62,18 @@ struct YamanoteView: View {
     }
 }
 
-/// 同梱した mp3 を鳴らす
+/// 同梱した音声 を鳴らす
 final class MelodyPlayer {
     private var player: AVAudioPlayer?
     private var playingName: String?
 
     /// 鳴っている曲は止めてから、指定した曲を頭から鳴らす。同じ曲が鳴っている間は何もしない
-    func play(_ name: String) {
+    func play(_ name: String, fileExtension: String = "mp3") {
         if name == playingName, player?.isPlaying == true {
             return
         }
-        guard let url = Bundle.main.url(forResource: name, withExtension: "mp3") else {
-            print("\(name).mp3 が見つかりません")
+        guard let url = Bundle.main.url(forResource: name, withExtension: fileExtension) else {
+            print("\(name).\(fileExtension) が見つかりません")
             return
         }
         do {
