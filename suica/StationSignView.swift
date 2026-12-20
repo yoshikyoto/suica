@@ -4,20 +4,11 @@ import SwiftUI
 struct StationSignView: View {
     var body: some View {
         VStack(spacing: 0) {
-            VStack(spacing: 0) {
-                Text("えびす")
-                    .font(.system(size: 15, weight: .bold))
-                Text("恵比寿")
-                    .font(.system(size: 46, weight: .heavy))
-                Text("Ebisu")
-                    .font(.system(size: 18, weight: .semibold))
-            }
-            .frame(maxWidth: .infinity)
+            Text("えびす")
+                .font(.system(size: 46, weight: .heavy))
+                .frame(maxWidth: .infinity, minHeight: 64)
             .overlay(alignment: .leading) {
                 StationNumberBadge(code: "EBS", number: "21", size: 46)
-            }
-            .overlay(alignment: .bottomTrailing) {
-                FareZoneMarks()
             }
             .padding(.horizontal, 14)
             .padding(.top, 10)
@@ -100,20 +91,6 @@ private struct StationNumberBadge: View {
         .padding(code == nil ? 0 : 2)
         .background(code == nil ? Color.clear : Color.black)
         .clipShape(RoundedRectangle(cornerRadius: size * 0.16))
-    }
-}
-
-/// 「山」（山手線内）と「区」（東京都区内）の運賃の区域を示す印
-private struct FareZoneMarks: View {
-    var body: some View {
-        HStack(spacing: 3) {
-            ForEach(["山", "区"], id: \.self) { mark in
-                Text(mark)
-                    .font(.system(size: 11, weight: .bold))
-                    .frame(width: 17, height: 17)
-                    .overlay(Rectangle().stroke(.black, lineWidth: 1.2))
-            }
-        }
     }
 }
 
