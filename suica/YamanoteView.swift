@@ -7,11 +7,16 @@ struct YamanoteView: View {
 
     var body: some View {
         VStack(spacing: 32) {
-            StationSignView()
+            // 看板を押すと恵比寿駅の発車メロディーを鳴らす
+            Button {
+                player.play("ebisu")
+            } label: {
+                StationSignView()
+            }
+            .buttonStyle(.plain)
 
-            melodyButton("メロディー 1", file: "JRE-IKST-010-01")
-            melodyButton("メロディー 2", file: "JRE-IKST-010-02")
-            melodyButton("えびす", file: "ebisu")
+            melodyButton("1", file: "JRE-IKST-010-01")
+            melodyButton("2", file: "JRE-IKST-010-02")
 
             Button {
                 player.stop()
