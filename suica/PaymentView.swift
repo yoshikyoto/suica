@@ -16,6 +16,7 @@ struct PaymentView: View {
         } label: {
             Text(title)
                 .font(.largeTitle.bold())
+                .multilineTextAlignment(.center)
                 .frame(width: 180, height: 180)
         }
         .buttonStyle(.borderedProminent)
@@ -33,5 +34,5 @@ extension Color {
 }
 
 #Preview {
-    PaymentView(title: "QUICPay", sound: "quicpay", color: .quicPay)
+    PaymentView(title: "くいっく\nぺい", sound: "quicpay", color: .quicPay)
 }

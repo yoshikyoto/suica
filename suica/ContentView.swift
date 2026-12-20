@@ -11,10 +11,10 @@ struct ContentView: View {
                 SuicaView()
             }
             Tab("QUICPay", systemImage: "creditcard.fill") {
-                PaymentView(title: "QUICPay", sound: "quicpay", color: .quicPay)
+                PaymentView(title: "くいっく\nぺい", sound: "quicpay", color: .quicPay)
             }
             Tab("PayPay", systemImage: "qrcode") {
-                PaymentView(title: "PayPay", sound: "paypay", color: .payPay)
+                PaymentView(title: "ぺいぺい", sound: "paypay", color: .payPay)
             }
         }
     }

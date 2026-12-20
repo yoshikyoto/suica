@@ -13,8 +13,8 @@ struct SuicaView: View {
             Button {
                 sound.play()
             } label: {
-                Text("ピピッ")
-                    .font(.largeTitle.bold())
+                Text("ぴ")
+                    .font(.system(size: 44, weight: .bold))
                     .frame(width: 180, height: 180)
             }
             .buttonStyle(.borderedProminent)
