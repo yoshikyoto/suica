@@ -40,7 +40,6 @@ struct StationSignView: View {
             RoundedRectangle(cornerRadius: 6)
                 .fill(.white)
                 .stroke(Color(white: 0.75), lineWidth: 1)
-                .shadow(color: .black.opacity(0.15), radius: 6, y: 3)
         )
         .lineLimit(1)
         .minimumScaleFactor(0.5)
