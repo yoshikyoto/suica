@@ -10,6 +10,9 @@ struct ContentView: View {
             Tab("山手線", systemImage: "tram.fill") {
                 YamanoteView()
             }
+            Tab("QUICPay", systemImage: "creditcard.fill") {
+                QUICPayView()
+            }
         }
     }
 }
