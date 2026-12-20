@@ -18,7 +18,11 @@ struct PaymentView: View {
             Text(title)
                 .font(.largeTitle.bold())
                 .multilineTextAlignment(.center)
-                .frame(width: 180, height: 180)
+                .lineLimit(2)
+                .minimumScaleFactor(0.5)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .aspectRatio(1, contentMode: .fit)
+                .frame(maxWidth: 180, maxHeight: 180)
         }
         .buttonStyle(.borderedProminent)
         .buttonBorderShape(.circle)
