@@ -7,6 +7,8 @@ struct YamanoteView: View {
 
     var body: some View {
         VStack(spacing: 32) {
+            StationSignView()
+
             melodyButton("メロディー 1", file: "JRE-IKST-010-01")
             melodyButton("メロディー 2", file: "JRE-IKST-010-02")
             melodyButton("えびす", file: "ebisu")
