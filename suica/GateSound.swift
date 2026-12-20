@@ -1,12 +1,12 @@
 import AVFoundation
 
-/// 改札機の「ピピッ」（チャージ残高で通るときの音）を合成して鳴らす
+/// 改札機の「ピピッ」（チャージ残高で通るときの音）を鳴らす
 final class GateSound {
     struct Parameters: Equatable {
         /// 音の高さ（Hz）
-        var frequency: Double = 2400
+        var frequency: Double = 3000
         /// 1回の「ピッ」の長さ（秒）
-        var beepDuration: Double = 0.07
+        var beepDuration: Double = 0.08
         /// 2回の「ピッ」の間の無音の長さ（秒）
         var gapDuration: Double = 0.05
         var volume: Float = 0.8
@@ -15,19 +15,20 @@ final class GateSound {
     private let engine = AVAudioEngine()
     private let player = AVAudioPlayerNode()
     private let format = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 1)!
+    /// JR東日本のサイトから取得した本物の音
+    private let recordingPlayer = Bundle.main.url(forResource: "suica", withExtension: "wav")
+        .flatMap { try? AVAudioPlayer(contentsOf: $0) }
 
     init() {
         engine.attach(player)
         engine.connect(player, to: engine.mainMixerNode, format: format)
+        recordingPlayer?.prepareToPlay()
     }
 
+    /// 合成した音を鳴らす
     func play(_ parameters: Parameters = .init()) {
         do {
-            #if !os(macOS)
-            // マナーモードでも鳴らす
-            try AVAudioSession.sharedInstance().setCategory(.playback)
-            try AVAudioSession.sharedInstance().setActive(true)
-            #endif
+            try activateAudioSession()
             if !engine.isRunning {
                 try engine.start()
             }
@@ -39,6 +40,30 @@ final class GateSound {
         player.stop()
         player.scheduleBuffer(makeBuffer(parameters))
         player.play()
+    }
+
+    /// 本物の音を鳴らす
+    func playRecording() {
+        guard let recordingPlayer else {
+            print("suica.wav が見つかりません")
+            return
+        }
+        do {
+            try activateAudioSession()
+        } catch {
+            print("音を鳴らせませんでした: \(error)")
+            return
+        }
+        recordingPlayer.currentTime = 0
+        recordingPlayer.play()
+    }
+
+    private func activateAudioSession() throws {
+        #if !os(macOS)
+        // マナーモードでも鳴らす
+        try AVAudioSession.sharedInstance().setCategory(.playback)
+        try AVAudioSession.sharedInstance().setActive(true)
+        #endif
     }
 
     /// 正弦波の「ピッ」を、無音をはさんで2回並べた波形を作る
